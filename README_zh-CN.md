@@ -6,9 +6,7 @@
 
 MAVL 以视觉–语言桥接为核心，利用对共同地物及其空间关系的描述，学习如何在传感器和视角变化时识别同一地点。它支持 SAR 与光学、红外与光学，以及无人机与卫星 RGB 影像的双向定位。
 
-![真实检索示例。左侧为 SAR 或红外查询，右侧为 MAVL 返回的前三幅光学地图候选。](examples/mavl_crossgeo_retrieval.jpg)
-
-*CrossGeo 检索示例。绿色边框标出正确匹配的地图区域。*
+[运行推理](#一键推理) · [查看检索示例](#检索示例)
 
 ## 模型权重
 
@@ -47,10 +45,10 @@ pip install -r requirements.txt
 
 | 数据压缩包 | 谷歌云盘 / 百度网盘 | 数据目录 | 运行命令 |
 |---|---|---|---|
-| `CrossGeo-SAR-10m-evaluation.zip` | 待填写 | `data/crossgeo-sar-10m/` | `python eval_crossgeo_sar10m.py` |
-| `CrossGeo-SAR-3m-evaluation.zip` | 待填写 | `data/crossgeo-sar-3m/` | `python eval_crossgeo_sar3m.py` |
-| `CrossGeo-SAR-Submeter-evaluation.zip` | 待填写 | `data/crossgeo-sar-submeter/` | `python eval_crossgeo_sar_submeter.py` |
-| `CrossGeo-IR-evaluation.zip` | 待填写 | `data/crossgeo-ir/` | `python eval_crossgeo_ir.py` |
+| `CrossGeo-SAR-10m.zip` | 待填写 | `data/crossgeo-sar-10m/` | `python eval_crossgeo_sar10m.py` |
+| `CrossGeo-SAR-3m.zip` | 待填写 | `data/crossgeo-sar-3m/` | `python eval_crossgeo_sar3m.py` |
+| `CrossGeo-SAR-Submeter.zip` | 待填写 | `data/crossgeo-sar-submeter/` | `python eval_crossgeo_sar_submeter.py` |
+| `CrossGeo-IR.zip` | 待填写 | `data/crossgeo-ir/` | `python eval_crossgeo_ir.py` |
 | [University-1652 官方数据](https://github.com/layumi/University1652-Baseline#about-dataset) | — | `data/university1652/` | `python eval_university1652.py` |
 
 以 CrossGeo SAR 10 米为例，解压数据并放好权重后的目录结构如下。
@@ -67,6 +65,34 @@ MAVL/
 ```
 
 三套 SAR 和 University-1652 使用固定测试集。CrossGeo 红外使用固定留出航次。将 University-1652 的官方 `test/` 目录放入 `data/university1652/`。已有数据时，也可通过 `--data` 指定数据目录。
+
+## 检索示例
+
+CrossGeo 的每一行展示一幅查询影像和 MAVL 排在前三位的光学地图候选。绿色边框标出正确匹配。
+
+### CrossGeo SAR 10 米
+
+![CrossGeo SAR 10 米组的三幅查询影像及各自的前三幅光学地图候选](examples/crossgeo-sar-10m.jpg)
+
+### CrossGeo SAR 3 米
+
+![CrossGeo SAR 3 米组的三幅查询影像及各自的前三幅光学地图候选](examples/crossgeo-sar-3m.jpg)
+
+### CrossGeo SAR 亚米级
+
+![CrossGeo SAR 亚米级组的三幅查询影像及各自的前三幅光学地图候选](examples/crossgeo-sar-submeter.jpg)
+
+### CrossGeo 红外
+
+![CrossGeo 红外组的三幅查询影像及各自的前三幅光学地图候选](examples/crossgeo-ir.jpg)
+
+### University-1652
+
+这里展示三次无人机到卫星的检索结果，包括候选排序和匹配分数。绿色标记表示正确匹配。
+
+![University-1652 三次无人机到卫星查询的候选排名和得分](examples/university-1652.jpg)
+
+[在官方数据集页面查看无人机和卫星影像样例。](https://github.com/layumi/University1652-Baseline#about-dataset)
 
 ## 许可证
 
