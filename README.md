@@ -12,7 +12,7 @@ MAVL uses vision–language bridging to learn which geographic structures and sp
 
 All five checkpoints are in one folder. Download the checkpoint for your dataset and place it in `weights/`.
 
-[Baidu Netdisk weight folder](https://pan.baidu.com/s/1Oyw6nLbM4mbawom2EVYWxA?pwd=ex8y) (code `ex8y`) · Google Drive (upload in progress)
+[Baidu Netdisk weight folder](https://pan.baidu.com/s/1Oyw6nLbM4mbawom2EVYWxA?pwd=ex8y) · [Google Drive weight folder](https://drive.google.com/drive/folders/1SfoTRKsYjIa80E-efzOVxZR2BJ4W7F11?usp=sharing)
 
 | Dataset | Checkpoint |
 |---|---|
@@ -45,7 +45,7 @@ On the first run, PyTorch Hub downloads the official DINOv3 source code. To use 
 
 Download the four CrossGeo archives from the shared data folder.
 
-[Baidu Netdisk data folder](https://pan.baidu.com/s/1pLzLfwdy9N3lfOZBWKNRgg?pwd=4bpk) (code `4bpk`) · Google Drive (upload in progress)
+[Baidu Netdisk data folder](https://pan.baidu.com/s/1pLzLfwdy9N3lfOZBWKNRgg?pwd=4bpk) · [Google Drive data folder](https://drive.google.com/drive/folders/13kVEdHfTzoXT8FtMQxJOKMwvNiy9OXOY?usp=sharing)
 
 Extract each dataset archive to the folder listed below. Once the data and matching weight are in place, run the corresponding command from the repository directory. The script prints the metrics for both retrieval directions and saves a JSON file in `outputs/`. A CUDA GPU is recommended for running a full dataset.
 

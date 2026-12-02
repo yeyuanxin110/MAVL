@@ -12,7 +12,7 @@ MAVL 以视觉–语言桥接为核心，利用对共同地物及其空间关系
 
 五份权重放在同一个网盘目录。下载对应数据集的权重，放入 `weights/`。
 
-[百度网盘权重目录](https://pan.baidu.com/s/1Oyw6nLbM4mbawom2EVYWxA?pwd=ex8y)（提取码 `ex8y`） · Google Drive（上传中）
+[百度网盘权重目录](https://pan.baidu.com/s/1Oyw6nLbM4mbawom2EVYWxA?pwd=ex8y) · [Google Drive 权重目录](https://drive.google.com/drive/folders/1SfoTRKsYjIa80E-efzOVxZR2BJ4W7F11?usp=sharing)
 
 | 数据集 | 权重文件 |
 |---|---|
@@ -45,7 +45,7 @@ pip install -r requirements.txt
 
 四个 CrossGeo 数据压缩包放在同一个网盘目录。
 
-[百度网盘数据目录](https://pan.baidu.com/s/1pLzLfwdy9N3lfOZBWKNRgg?pwd=4bpk)（提取码 `4bpk`） · Google Drive（上传中）
+[百度网盘数据目录](https://pan.baidu.com/s/1pLzLfwdy9N3lfOZBWKNRgg?pwd=4bpk) · [Google Drive 数据目录](https://drive.google.com/drive/folders/13kVEdHfTzoXT8FtMQxJOKMwvNiy9OXOY?usp=sharing)
 
 将数据压缩包解压到下表对应的数据目录。放好数据和权重后，在仓库目录运行对应命令。脚本会打印双向检索指标，并将结果保存为 `outputs/` 下的 JSON 文件。整套数据推理建议使用 CUDA GPU。
 
