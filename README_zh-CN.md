@@ -10,17 +10,19 @@ MAVL 以视觉–语言桥接为核心，利用对共同地物及其空间关系
 
 ## 模型权重
 
-选择要运行的数据集，将对应权重放入 `weights/`。
+五份权重放在同一个网盘目录。下载对应数据集的权重，放入 `weights/`。
 
-| 模型 | 文件名 | 谷歌云盘 | 百度网盘 |
-|---|---|---|---|
-| CrossGeo SAR 10 米 | `mavl_sar10m.pt` | 待填写 | 待填写 |
-| CrossGeo SAR 3 米 | `mavl_sar3m.pt` | 待填写 | 待填写 |
-| CrossGeo SAR 亚米级 | `mavl_sar_submeter.pt` | 待填写 | 待填写 |
-| CrossGeo 红外 | `mavl_ir.pt` | 待填写 | 待填写 |
-| University-1652 | `mavl_university1652.pt` | 待填写 | 待填写 |
+[百度网盘权重目录](https://pan.baidu.com/s/1Oyw6nLbM4mbawom2EVYWxA?pwd=ex8y)（提取码 `ex8y`） · Google Drive（上传中）
 
-下载链接和文件校验值见 [`weights.json`](weights.json)。
+| 数据集 | 权重文件 |
+|---|---|
+| CrossGeo SAR 10 米 | `mavl_sar10m.pt` |
+| CrossGeo SAR 3 米 | `mavl_sar3m.pt` |
+| CrossGeo SAR 亚米级 | `mavl_sar_submeter.pt` |
+| CrossGeo 红外 | `mavl_ir.pt` |
+| University-1652 | `mavl_university1652.pt` |
+
+文件校验值见 [`weights.json`](weights.json)。
 
 ## 环境安装
 
@@ -41,15 +43,19 @@ pip install -r requirements.txt
 
 ## 一键推理
 
+四个 CrossGeo 数据压缩包放在同一个网盘目录。
+
+[百度网盘数据目录](https://pan.baidu.com/s/1pLzLfwdy9N3lfOZBWKNRgg?pwd=4bpk)（提取码 `4bpk`） · Google Drive（上传中）
+
 将数据压缩包解压到下表对应的数据目录。放好数据和权重后，在仓库目录运行对应命令。脚本会打印双向检索指标，并将结果保存为 `outputs/` 下的 JSON 文件。整套数据推理建议使用 CUDA GPU。
 
-| 数据压缩包 | 谷歌云盘 / 百度网盘 | 数据目录 | 运行命令 |
-|---|---|---|---|
-| `CrossGeo-SAR-10m.zip` | 待填写 | `data/crossgeo-sar-10m/` | `python eval_crossgeo_sar10m.py` |
-| `CrossGeo-SAR-3m.zip` | 待填写 | `data/crossgeo-sar-3m/` | `python eval_crossgeo_sar3m.py` |
-| `CrossGeo-SAR-Submeter.zip` | 待填写 | `data/crossgeo-sar-submeter/` | `python eval_crossgeo_sar_submeter.py` |
-| `CrossGeo-IR.zip` | 待填写 | `data/crossgeo-ir/` | `python eval_crossgeo_ir.py` |
-| [University-1652 官方数据](https://github.com/layumi/University1652-Baseline#about-dataset) | — | `data/university1652/` | `python eval_university1652.py` |
+| 数据 | 数据目录 | 运行命令 |
+|---|---|---|
+| `CrossGeo-SAR-10m.zip` | `data/crossgeo-sar-10m/` | `python eval_crossgeo_sar10m.py` |
+| `CrossGeo-SAR-3m.zip` | `data/crossgeo-sar-3m/` | `python eval_crossgeo_sar3m.py` |
+| `CrossGeo-SAR-Submeter.zip` | `data/crossgeo-sar-submeter/` | `python eval_crossgeo_sar_submeter.py` |
+| `CrossGeo-IR.zip` | `data/crossgeo-ir/` | `python eval_crossgeo_ir.py` |
+| [University-1652 官方数据](https://github.com/layumi/University1652-Baseline#about-dataset) | `data/university1652/` | `python eval_university1652.py` |
 
 以 CrossGeo SAR 10 米为例，解压数据并放好权重后的目录结构如下。
 
@@ -64,7 +70,7 @@ MAVL/
 └── eval_crossgeo_sar10m.py
 ```
 
-三套 SAR 和 University-1652 使用固定测试集。CrossGeo 红外使用固定留出航次。将 University-1652 的官方 `test/` 目录放入 `data/university1652/`。已有数据时，也可通过 `--data` 指定数据目录。
+将 University-1652 的官方 `test/` 目录放入 `data/university1652/`。已有数据时，也可通过 `--data` 指定数据目录。
 
 ## 检索示例
 
@@ -88,11 +94,9 @@ CrossGeo 的每一行展示一幅查询影像和 MAVL 排在前三位的光学�
 
 ### University-1652
 
-这里展示三次无人机到卫星的检索结果，包括候选排序和匹配分数。绿色标记表示正确匹配。
+每行展示一幅无人机查询影像和 MAVL 返回的前三幅卫星影像。绿框标出正确匹配，三个案例均排第一。
 
-![University-1652 三次无人机到卫星查询的候选排名和得分](examples/university-1652.jpg)
-
-[在官方数据集页面查看无人机和卫星影像样例。](https://github.com/layumi/University1652-Baseline#about-dataset)
+![University-1652 三幅无人机查询影像及各自的前三幅卫星候选，每行正确匹配均排第一](examples/university-1652.jpg)
 
 ## 许可证
 

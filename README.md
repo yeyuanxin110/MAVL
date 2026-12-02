@@ -10,17 +10,19 @@ MAVL uses vision–language bridging to learn which geographic structures and sp
 
 ## Model Weights
 
-Choose a dataset and place its corresponding checkpoint in `weights/`.
+All five checkpoints are in one folder. Download the checkpoint for your dataset and place it in `weights/`.
 
-| Model | Filename | Google Drive | Baidu Netdisk |
-|---|---|---|---|
-| CrossGeo SAR 10 m | `mavl_sar10m.pt` | TBA | TBA |
-| CrossGeo SAR 3 m | `mavl_sar3m.pt` | TBA | TBA |
-| CrossGeo SAR Submeter | `mavl_sar_submeter.pt` | TBA | TBA |
-| CrossGeo IR | `mavl_ir.pt` | TBA | TBA |
-| University-1652 | `mavl_university1652.pt` | TBA | TBA |
+[Baidu Netdisk weight folder](https://pan.baidu.com/s/1Oyw6nLbM4mbawom2EVYWxA?pwd=ex8y) (code `ex8y`) · Google Drive (upload in progress)
 
-Download links and checksums are also listed in [`weights.json`](weights.json).
+| Dataset | Checkpoint |
+|---|---|
+| CrossGeo SAR 10 m | `mavl_sar10m.pt` |
+| CrossGeo SAR 3 m | `mavl_sar3m.pt` |
+| CrossGeo SAR Submeter | `mavl_sar_submeter.pt` |
+| CrossGeo IR | `mavl_ir.pt` |
+| University-1652 | `mavl_university1652.pt` |
+
+File checksums are listed in [`weights.json`](weights.json).
 
 ## Installation
 
@@ -41,15 +43,19 @@ On the first run, PyTorch Hub downloads the official DINOv3 source code. To use 
 
 ## One-Command Inference
 
+Download the four CrossGeo archives from the shared data folder.
+
+[Baidu Netdisk data folder](https://pan.baidu.com/s/1pLzLfwdy9N3lfOZBWKNRgg?pwd=4bpk) (code `4bpk`) · Google Drive (upload in progress)
+
 Extract each dataset archive to the folder listed below. Once the data and matching weight are in place, run the corresponding command from the repository directory. The script prints the metrics for both retrieval directions and saves a JSON file in `outputs/`. A CUDA GPU is recommended for running a full dataset.
 
-| Data archive | Google Drive / Baidu Netdisk | Data folder | Run |
-|---|---|---|---|
-| `CrossGeo-SAR-10m.zip` | TBA | `data/crossgeo-sar-10m/` | `python eval_crossgeo_sar10m.py` |
-| `CrossGeo-SAR-3m.zip` | TBA | `data/crossgeo-sar-3m/` | `python eval_crossgeo_sar3m.py` |
-| `CrossGeo-SAR-Submeter.zip` | TBA | `data/crossgeo-sar-submeter/` | `python eval_crossgeo_sar_submeter.py` |
-| `CrossGeo-IR.zip` | TBA | `data/crossgeo-ir/` | `python eval_crossgeo_ir.py` |
-| [University-1652 official dataset](https://github.com/layumi/University1652-Baseline#about-dataset) | — | `data/university1652/` | `python eval_university1652.py` |
+| Data | Data folder | Run |
+|---|---|---|
+| `CrossGeo-SAR-10m.zip` | `data/crossgeo-sar-10m/` | `python eval_crossgeo_sar10m.py` |
+| `CrossGeo-SAR-3m.zip` | `data/crossgeo-sar-3m/` | `python eval_crossgeo_sar3m.py` |
+| `CrossGeo-SAR-Submeter.zip` | `data/crossgeo-sar-submeter/` | `python eval_crossgeo_sar_submeter.py` |
+| `CrossGeo-IR.zip` | `data/crossgeo-ir/` | `python eval_crossgeo_ir.py` |
+| [University-1652 official dataset](https://github.com/layumi/University1652-Baseline#about-dataset) | `data/university1652/` | `python eval_university1652.py` |
 
 For example, these are the file locations for CrossGeo SAR 10 m.
 
@@ -64,7 +70,7 @@ MAVL/
 └── eval_crossgeo_sar10m.py
 ```
 
-The three SAR sets and University-1652 use fixed test splits. CrossGeo IR uses a fixed held-out flight. For University-1652, place the official `test/` directory under `data/university1652/`. If the dataset is already stored elsewhere, pass its folder with `--data`.
+For University-1652, place the official `test/` directory under `data/university1652/`. If the dataset is already stored elsewhere, pass its folder with `--data`.
 
 ## Retrieval Examples
 
@@ -88,11 +94,9 @@ Each CrossGeo row shows a query image and the three optical map candidates retur
 
 ### University-1652
 
-These three drone-to-satellite examples show MAVL's ranked candidates and their scores. The green highlight marks the correct match.
+Each row shows a drone query and MAVL's top three satellite candidates. The green border marks the correct match, ranked first in all three examples.
 
-![Ranked satellite candidates for three University-1652 drone queries](examples/university-1652.jpg)
-
-[Browse drone and satellite image samples on the official dataset page.](https://github.com/layumi/University1652-Baseline#about-dataset)
+![Three University-1652 drone query images and their top three satellite candidates, with the correct match ranked first in every row](examples/university-1652.jpg)
 
 ## License
 
