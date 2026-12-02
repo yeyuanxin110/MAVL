@@ -1,0 +1,77 @@
+# MAVL
+
+[English](README.md) | **简体中文**
+
+**MAVL 是一个面向航空影像的跨模态跨视角地理定位框架。** 给定一幅待定位影像，MAVL 从带地理参考的图库中检索最可能对应的地图区域，为后续精细定位提供候选位置。
+
+MAVL 以视觉–语言桥接为核心，利用对共同地物及其空间关系的描述，学习如何在传感器和视角变化时识别同一地点。它支持 SAR 与光学、红外与光学，以及无人机与卫星 RGB 影像的双向定位。
+
+![真实检索示例。左侧为 SAR 或红外查询，右侧为 MAVL 返回的前三幅光学地图候选。](examples/mavl_crossgeo_retrieval.jpg)
+
+*CrossGeo 检索示例。绿色边框标出正确匹配的地图区域。*
+
+## 模型权重
+
+选择要运行的数据集，将对应权重放入 `weights/`。
+
+| 模型 | 文件名 | 谷歌云盘 | 百度网盘 |
+|---|---|---|---|
+| CrossGeo SAR 10 米 | `mavl_sar10m.pt` | 待填写 | 待填写 |
+| CrossGeo SAR 3 米 | `mavl_sar3m.pt` | 待填写 | 待填写 |
+| CrossGeo SAR 亚米级 | `mavl_sar_submeter.pt` | 待填写 | 待填写 |
+| CrossGeo 红外 | `mavl_ir.pt` | 待填写 | 待填写 |
+| University-1652 | `mavl_university1652.pt` | 待填写 | 待填写 |
+
+下载链接和文件校验值见 [`weights.json`](weights.json)。
+
+## 环境安装
+
+建议使用 Python 3.11。
+
+```bash
+git clone https://github.com/yeyuanxin110/MAVL.git
+cd MAVL
+
+conda create -n mavl python=3.11 -y
+conda activate mavl
+
+# 请先根据本机CUDA或CPU环境安装合适版本的PyTorch。
+pip install -r requirements.txt
+```
+
+首次运行时，PyTorch Hub会下载DINOv3官方源码。如果本地已有DINOv3源码，可通过`--dinov3-repo /path/to/dinov3`指定。
+
+## 一键推理
+
+将数据压缩包解压到下表对应的数据目录。放好数据和权重后，在仓库目录运行对应命令。脚本会打印双向检索指标，并将结果保存为 `outputs/` 下的 JSON 文件。整套数据推理建议使用 CUDA GPU。
+
+| 数据压缩包 | 谷歌云盘 / 百度网盘 | 数据目录 | 运行命令 |
+|---|---|---|---|
+| `CrossGeo-SAR-10m-evaluation.zip` | 待填写 | `data/crossgeo-sar-10m/` | `python eval_crossgeo_sar10m.py` |
+| `CrossGeo-SAR-3m-evaluation.zip` | 待填写 | `data/crossgeo-sar-3m/` | `python eval_crossgeo_sar3m.py` |
+| `CrossGeo-SAR-Submeter-evaluation.zip` | 待填写 | `data/crossgeo-sar-submeter/` | `python eval_crossgeo_sar_submeter.py` |
+| `CrossGeo-IR-evaluation.zip` | 待填写 | `data/crossgeo-ir/` | `python eval_crossgeo_ir.py` |
+| [University-1652 官方数据](https://github.com/layumi/University1652-Baseline#about-dataset) | — | `data/university1652/` | `python eval_university1652.py` |
+
+以 CrossGeo SAR 10 米为例，解压数据并放好权重后的目录结构如下。
+
+```text
+MAVL/
+├── data/
+│   └── crossgeo-sar-10m/
+│       ├── manifest.json
+│       └── images/
+├── weights/
+│   └── mavl_sar10m.pt
+└── eval_crossgeo_sar10m.py
+```
+
+三套 SAR 和 University-1652 使用固定测试集。CrossGeo 红外使用固定留出航次。将 University-1652 的官方 `test/` 目录放入 `data/university1652/`。已有数据时，也可通过 `--data` 指定数据目录。
+
+## 许可证
+
+本仓库原创代码采用MIT许可证。DINOv3由Meta按照单独的[DINOv3许可证](licenses/DINOv3_LICENSE.md)提供。使用模型或权重前，请阅读[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 问题反馈
+
+请在GitHub提交Issue，并附上运行命令、操作系统、PyTorch版本和完整报错信息。

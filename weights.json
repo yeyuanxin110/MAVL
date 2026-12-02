@@ -1,0 +1,32 @@
+{
+  "mavl_sar10m.pt": {
+    "google_drive": "",
+    "baidu_netdisk": "",
+    "baidu_code": "",
+    "sha256": "caac07f8cbea05e1acd37a28c68236f456f197ef3372ae97544abf37a8859c21"
+  },
+  "mavl_sar3m.pt": {
+    "google_drive": "",
+    "baidu_netdisk": "",
+    "baidu_code": "",
+    "sha256": "f004e438eb3d5b5a9ce57f4ef5c5023f445c4dfa5be5a3fb1aa3f1b303ae139b"
+  },
+  "mavl_sar_submeter.pt": {
+    "google_drive": "",
+    "baidu_netdisk": "",
+    "baidu_code": "",
+    "sha256": "1206b7ddfbbb11281abe2094fb05c9bfa901582014f07d436862a52c1e45fd30"
+  },
+  "mavl_ir.pt": {
+    "google_drive": "",
+    "baidu_netdisk": "",
+    "baidu_code": "",
+    "sha256": "997732e45c726eaf7791e262f5782f5fbc664f47510645ffe99ae1e89a9923e1"
+  },
+  "mavl_university1652.pt": {
+    "google_drive": "",
+    "baidu_netdisk": "",
+    "baidu_code": "",
+    "sha256": "0e489e6562db29d4a9e98440c314ca5508f82921f0707a8961a83f99d3950141"
+  }
+}
